@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
 <nav class="wrap" aria-label="Main">
 <a href="/" aria-label="Henchly home"><img class="logo" src="/logo.svg" alt="Henchly"></a>
@@ -28,11 +29,11 @@
 <a class="txt" href="/#how">How it works</a>
 <a class="txt" href="/#faq">FAQ</a>
 <a class="txt" href="/blog/">Blog</a>
-<a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ27KPv1pKyDUbiGJMdB8Tjic9m7PV8hOQEeRzmlirBqUKvy-gxVZu0kA1zJooml6AxHpVZ69Bni" target="_blank" rel="noopener">Book a call</a>
+<a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ27KPv1pKyDUbiGJMdB8Tjic9m7PV8hOQEeRzmlirBqUKvy-gxVZu0kA1zJooml6AxHpVZ69Bni" target="_blank" rel="noopener">Book a call<span class="sr"> (opens booking calendar in a new tab)</span></a>
 </div>
 </nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero">
 <div class="wrap">
 <p class="eyebrow">Blog</p>
@@ -44,7 +45,7 @@
 <a class="post-card" href="/blog/hire-without-visa-sponsorship.html">
 <h2>Can't sponsor a visa? You can still hire the talent.</h2>
 <p>Visa rules are tightening on both sides of the border. Here's how to keep hiring great people anyway.</p>
-<span>Read the post →</span>
+<span>Read the post <span aria-hidden="true">→</span></span>
 </a>
 </div>
 </main>
