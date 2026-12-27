@@ -54,7 +54,7 @@ if(!st.at||Date.now()-st.at>7*864e5)st={};
 function save(){st.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}}
 function idb(fn){return new Promise(function(ok){try{var q=indexedDB.open(KEY,1);q.onupgradeneeded=function(){q.result.createObjectStore('v')};q.onerror=function(){ok()};
  q.onsuccess=function(){try{var db=q.result,t=db.transaction('v','readwrite'),g=fn(t.objectStore('v'));t.oncomplete=function(){ok(g&&g.result);db.close()};t.onerror=t.onabort=function(){ok();db.close()}}catch(x){ok()}}}catch(x){ok()}})}
-function wipe(){st={};try{localStorage.removeItem(KEY)}catch(x){}return idb(function(o){return o.clear()})}
+function wipe(){clearInterval(w.tick);w.from=0;st={};try{localStorage.removeItem(KEY)}catch(x){}return idb(function(o){return o.clear()})}
 document.querySelectorAll('.wipe').forEach(function(b){b.onclick=function(){if(confirm('Clear your saved answers from this device?'))wipe().then(function(){location.replace(location.pathname)})}});
 
 /* ---- step 1 ---- */
